@@ -1,0 +1,343 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Masconi Full Dashboard</title>
+<!-- Nov 26, 2026: LOCKED. Re-tagged with the rebuild's one tag scheme (RB-, src/rebuild/sections/*/elements.json); the look is unchanged (tags only, and a few <data> wrappers around values). The DASH- copy is in docs/rebuild/TO_BE_DELETED/design/. -->
+<!-- Rebuilt by Claude, Nov 25 2026, from Gemini picture V2_Option1_Flowy_Modern_REFERENCE.jpg.
+     v8: Willie Nov 26 00:32: Pro Shop 3x2 short words + bell badge, My Locker = swipe tiles under Pro Shop, Training Center own picture box at bottom, even gaps. v7: Willie Nov 26 00:18: headers fused with sections (one bordered box each), Sal line in Top 5 header, gold in season strip, softer/slower sweep, photo + flag picture kept, faint shading on plain tiles. v6: Willie Nov 26 00:08: name+Founder centred on circle, rounds under HDCP, View your season strip, header bands w/ prism sweep, glass Sal, touch of gold, Series rows split + inset scores, compare switch (WM/photo, Buddies green/flag). v5: Willie 23:42: top card back as v3; HDCP over 9.3 right of the flagpole; 67 rounds under Founder; solo moved up. v4: Willie 23:34 fixes ( Top 5 Sal right, 5 solo stats, (2 new) bold + pulsing bell, Locker moved to bottom). v3: Top 5 = our Design 8 swipe cards (5-4-3-2-1), Willie 23:28 UTC. v2: Willie's changes 23:22 UTC (section headers with Sal for Locker/Series/Buddies, no gray text, solo card tap + full sparkline + laser flag). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070B09; --bg-glow:rgba(46,160,96,.16);
+  --card:rgba(22,30,26,.78); --card-2:rgba(30,40,35,.85);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --text:#FFFFFF; --text-2:#FFFFFF; --text-3:#FFFFFF;
+  --green:#3DDC84; --green-deep:#1E7A4A; --green-tint:rgba(61,220,132,.14);
+  --gold:#D9B45B; --gold-tint:rgba(217,180,91,.18); --red:#FF5A5A;
+  --sans:'DM Sans',system-ui,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:var(--sans);color:var(--text);display:flex;justify-content:center;min-height:100vh}
+.screen{width:390px;max-width:100%;padding:18px 12px 28px;
+  background:radial-gradient(120% 40% at 50% 0%,var(--bg-glow),transparent 70%),var(--bg)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 14px}
+.topbar .club{font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--text)}
+.topbar .yr{font-size:13px;letter-spacing:.08em;color:var(--text-3)}
+.caps{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sbadge{position:relative;z-index:1;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(61,220,132,.55),#0D1F16 72%);border:1px solid rgba(61,220,132,.85);box-shadow:0 0 10px rgba(61,220,132,.45),inset 0 1px 0 rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.06em}
+.pill.gold{background:var(--gold);color:#2A1E05}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:16px;padding:16px 16px 14px;
+  background:radial-gradient(60% 70% at 105% 35%,rgba(217,180,91,.20),transparent 70%),linear-gradient(160deg,rgba(40,90,62,.55),rgba(14,22,18,.9) 55%,rgba(60,52,28,.45));
+  border:1px solid transparent;
+  background-clip:padding-box;box-shadow:0 0 0 1px rgba(120,200,140,.35),0 0 28px rgba(61,220,132,.12),inset 0 1px 0 rgba(255,255,255,.08)}
+.hero::before{content:"";position:absolute;inset:-1px;border-radius:17px;padding:1px;pointer-events:none;
+  background:linear-gradient(120deg,rgba(80,200,120,.7),rgba(217,180,91,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.who{position:relative;display:flex;align-items:center;gap:12px}
+.av{width:50px;height:50px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#6E5A2A,#2C2412);border:2px solid var(--gold);color:var(--gold);font-size:20px;font-weight:500}
+.name{font-size:19px;font-weight:700;line-height:1.1;white-space:nowrap}
+.role{font-size:13px;letter-spacing:.14em;color:var(--text-3);margin-top:4px}
+.hcp{position:absolute;right:12px;top:40px;width:66px;text-align:center;line-height:1}
+.hcp .l{font-size:13px;letter-spacing:.12em;color:var(--gold);white-space:nowrap}
+.hcp>b{display:block;margin-top:5px;font-size:24px;font-weight:700;color:var(--text);text-shadow:0 0 12px rgba(217,180,91,.35)}
+.rds{font-size:13px;color:var(--text);margin-top:6px;white-space:nowrap}
+.who{min-height:84px}
+.av{position:relative;overflow:visible}.av .pic{display:none;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+body.photo .av{background:#0E1A14;box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(217,180,91,.45);border:0;width:56px;height:56px}
+body.photo .av .ini{display:none}body.photo .av .pic{display:block}
+body.photo .av::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(255,255,255,.18);pointer-events:none}
+body.photo .av::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:1;pointer-events:none;box-shadow:inset 0 0 8px 2px rgba(14,26,20,.85)}
+.hcp .l b{font-size:18px;color:var(--text);letter-spacing:0}
+.hcp .r{font-size:14px;color:var(--text-2);margin-top:2px}
+.hr{height:1px;background:var(--line);margin:12px 0 8px}
+.solo-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.solo-head .caps{color:var(--text-2)}
+.open{color:var(--green);font-size:15px;font-weight:500}
+.stats{display:flex;align-items:center}
+.stat{flex:1;text-align:center;padding:0 2px;border-right:1px solid var(--line)}
+.stat:nth-child(5){border-right:none}
+.stat b{display:block;font-size:22px;font-weight:700}
+.stat span{font-size:14px;color:var(--text-2)}
+.solo{display:block;width:100%;position:relative;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.solo .solo-head,.solo .stat{position:relative;z-index:1}
+.solo{padding-bottom:0}
+.view{position:relative;z-index:1;margin:20px -16px -14px;padding:10px 0 11px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.03em;color:#fff;
+  background:linear-gradient(90deg,rgba(46,204,113,.18),rgba(7,11,9,.25) 50%,rgba(217,180,91,.22));border-top:1px solid transparent;border-image:linear-gradient(90deg,rgba(61,220,132,.6),rgba(217,180,91,.7)) 1;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.view span{color:var(--gold);font-size:18px;margin-left:4px}
+.spark{position:absolute;left:-16px;right:-16px;bottom:-26px;width:calc(100% + 32px);height:46px;opacity:.6;filter:drop-shadow(0 0 6px rgba(61,220,132,.7));z-index:0}
+.flag{position:absolute;right:18px;top:4px;width:84px;height:110px;stroke:rgba(255,255,255,.13);fill:none;stroke-width:1.2;pointer-events:none}
+/* section header (outside cards) */
+.sec{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;margin-top:18px;margin-bottom:8px;padding:8px 10px 8px 12px;border-radius:12px 12px 4px 4px;
+  border:1px solid rgba(61,220,132,.38);border-bottom-color:rgba(61,220,132,.12);
+  background:linear-gradient(90deg,rgba(61,220,132,.13),rgba(255,255,255,.02) 55%,rgba(217,180,91,.13));box-shadow:0 0 14px rgba(61,220,132,.10)}
+.sec::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:60%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(120,255,180,.08) 35%,rgba(255,230,160,.10) 65%,transparent);animation:sweep 8.5s ease-in-out infinite}
+@keyframes sweep{0%{left:-60%;opacity:0}15%{opacity:1}72%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+.sec .caps{position:relative;z-index:1;color:var(--text);font-size:15px;font-weight:700;letter-spacing:.12em}
+/* v7: each header and its section are one bordered box */
+.sec{margin-bottom:0;border-radius:14px 14px 0 0;border-bottom:none;box-shadow:0 -6px 14px -6px rgba(61,220,132,.18)}
+.sec+section,.sec+.row{margin-top:0;border:1px solid rgba(61,220,132,.38);border-top:none;border-radius:0 0 14px 14px;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.sec+section[data-tag="RB-TOP-MODULE"]{padding:6px 10px 2px;background:linear-gradient(180deg,rgba(9,14,11,0) 0,rgba(9,14,11,.92) 46px),linear-gradient(90deg,rgba(61,220,132,.13),rgba(255,255,255,.02) 55%,rgba(217,180,91,.13))}
+.sec+section.grid{padding:6px 10px 10px;background:linear-gradient(180deg,rgba(9,14,11,0) 0,rgba(9,14,11,.92) 46px),linear-gradient(90deg,rgba(61,220,132,.13),rgba(255,255,255,.02) 55%,rgba(217,180,91,.13))}
+.sec+section.series{padding:6px 8px 8px;background:linear-gradient(180deg,rgba(9,14,11,0) 0,rgba(9,14,11,.92) 46px),linear-gradient(90deg,rgba(61,220,132,.13),rgba(255,255,255,.02) 55%,rgba(217,180,91,.13))}
+.sec+.row{background:linear-gradient(90deg,rgba(61,220,132,.13),rgba(255,255,255,.02) 55%,rgba(217,180,91,.13)),linear-gradient(180deg,rgba(9,14,11,.2),rgba(9,14,11,.6))}
+.series .sr:nth-of-type(3){border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:none}
+.series .va{margin-top:-7px;border-top-left-radius:0;border-top-right-radius:0;border-top:1px solid rgba(61,220,132,.25)}
+.tile:not(.tee):not(.tc){background:linear-gradient(160deg,rgba(30,40,35,.9),rgba(28,58,41,.55))}
+.sec .sp{flex:1}
+/* top 5 rail: copied from Design 8 (Dashboard_Design8.jsx Play cards, from CAT-SOLO-002) */
+.t5sal{position:relative;z-index:1;flex-basis:100%;font-size:14px;white-space:nowrap;font-style:italic;margin-top:4px}
+.sec.t5{flex-wrap:wrap}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 0 4px}
+.rail::-webkit-scrollbar{display:none}
+.pc{flex:0 0 84%;scroll-snap-align:center;border-radius:16px;border:1px solid #2c4236;padding:14px 16px;position:relative;overflow:hidden;min-height:152px;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 12px),radial-gradient(circle at 85% 0,rgba(79,224,141,.16),transparent 58%),#0a130e}
+.pc.v{border-color:#4a2427;background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,transparent 2px 12px),radial-gradient(circle at 85% 0,rgba(255,107,107,.2),transparent 58%),#140b0c}
+.pc .rk,.pc .pt{font-style:italic;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
+.pc .rk{position:absolute;right:10px;top:-8px;font-size:96px;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.pc .pk{font-size:13px;font-weight:800;letter-spacing:.08em;color:#4fe08d}
+.pc .pt{font-size:28px;margin:8px 0 6px;max-width:78%;color:#fff;padding-right:4px}
+.pc .ps{font-size:14px;max-width:80%;color:#fff}
+.pc .pp{margin-top:10px;font-size:15px;font-weight:700;color:#4fe08d}
+.pc.v .pk,.pc.v .pp{color:#ff6b6b}
+.rdots{display:flex;justify-content:center;gap:7px;padding:10px 0 4px}
+.rdots i{width:7px;height:7px;border-radius:7px;background:#33473b}
+.rdots i.on{width:20px;border-radius:4px;background:#4fe08d}
+/* deck (old) */
+.deck{position:relative;height:150px;margin:2px 0 8px}
+.deck .ghost{position:absolute;top:18px;height:104px;border-radius:12px;background:rgba(40,48,44,.8);border:1px solid var(--line)}
+.deck .g1{left:16px;right:16px}.deck .g2{left:32px;right:32px;top:10px;height:120px;background:rgba(48,58,53,.9)}
+.deck .front{position:absolute;left:52px;right:52px;top:0;height:140px;border-radius:12px;padding:14px 16px;
+  background:linear-gradient(160deg,#2D3833,#1A221E);border:1px solid var(--line-2);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.front .k{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--gold)}
+.front .t{font-size:19px;font-weight:700;margin:4px 0 2px}
+.front .m{font-size:14px;color:var(--text-2)}
+.front .f{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.front .f .g{font-size:14px;white-space:nowrap;color:var(--green)}
+.play{white-space:nowrap;background:rgba(255,255,255,.1);border-radius:999px;padding:3px 10px;font-size:14px}
+.play b{color:var(--gold)}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}
+.dots i:first-child{background:#fff}
+/* pro shop */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{display:flex;align-items:center;gap:9px;min-height:54px;padding:8px 9px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--text);text-align:left;font-family:inherit;cursor:pointer}
+.tile svg{width:26px;height:26px;flex:none;stroke:var(--text-2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tile .tt{white-space:nowrap;font-size:15px;font-weight:600;line-height:1.15}
+.tile .ts{white-space:nowrap;font-size:13px;color:var(--text-2)}
+.tile.tee{background:linear-gradient(160deg,rgba(90,160,120,.30),rgba(30,60,45,.45));border-color:rgba(140,200,160,.45);box-shadow:0 0 16px rgba(61,220,132,.18)}
+.tile.tee .tt{letter-spacing:.04em;text-transform:uppercase}
+.tile.tee svg{stroke:var(--green)}
+.tile .bell{position:relative}
+.tile .bell::after{content:"";position:absolute;top:1px;right:1px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.tile.alerts{align-items:center}.tile.alerts>div,.tile .new{align-self:center;line-height:1.15}
+.tile .new{margin-left:auto;font-size:15px;font-weight:700;white-space:nowrap;color:var(--green);padding-right:2px}
+.tile.alerts .bell svg{stroke:var(--green);animation:ring 1.6s ease-in-out infinite}
+@keyframes ring{0%,100%{filter:drop-shadow(0 0 0 rgba(61,220,132,0))}50%{filter:drop-shadow(0 0 7px rgba(61,220,132,.95))}}
+.tile .bell::after{animation:dot 1.6s ease-in-out infinite}@keyframes dot{50%{transform:scale(1.35)}}
+.tc{grid-column:1/-1;background:linear-gradient(100deg,rgba(217,180,91,.22),rgba(30,30,22,.6));border-color:rgba(217,180,91,.65);box-shadow:0 0 18px rgba(217,180,91,.2)}
+.tc svg{stroke:var(--gold)}
+.tc .pill{margin-left:auto}
+/* rows */
+.row{display:flex;align-items:center;gap:8px;margin-top:0;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);font-size:16px}
+.row b{font-weight:600}.row span{color:var(--text-2)}
+.row .chev{margin-left:auto;color:var(--text-2)}
+.box{margin-top:0;border-radius:12px;background:var(--card);border:1px solid var(--line-2);overflow:hidden}
+.box .bh{padding:12px 16px 6px;color:var(--text)}
+.sr{display:flex;align-items:center;padding:9px 14px;font-size:15px;white-space:nowrap;border-top:1px solid var(--line)}
+.sr:first-of-type{border-top:none}
+.sr .nm{flex:1}.sr .nm em{font-style:normal;color:var(--text-2)}
+.sr .sc{color:var(--green);font-weight:600;margin-right:8px}
+.sr .ch{color:var(--text-2)}
+.va{display:flex;justify-content:space-between;padding:10px 16px;background:linear-gradient(90deg,rgba(61,220,132,.18),rgba(61,220,132,.08));border-top:1px solid rgba(61,220,132,.3);font-size:14px;color:var(--text-2)}
+.va .caps{font-size:13px;color:var(--text-2)}
+.buds{display:flex;justify-content:space-between;padding:14px 16px 8px}
+.series{display:grid;gap:7px}
+.series .sr{border:1px solid rgba(120,200,140,.24);border-radius:11px;padding:11px 10px 11px 14px;
+  background:linear-gradient(90deg,rgba(14,22,18,.95),rgba(30,62,44,.75) 70%,rgba(60,52,28,.45))}
+.series .sc{width:54px;text-align:center;margin-right:6px;padding:5px 0;border-radius:8px;font-weight:700;font-size:15px;color:#fff;font-variant-numeric:tabular-nums;
+  background:rgba(0,0,0,.30);box-shadow:inset 0 1px 3px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.06)}
+.series .sc.lead{box-shadow:inset 0 1px 3px rgba(0,0,0,.65),inset 0 0 0 1px rgba(61,220,132,.45)}
+.series .sc.trail{box-shadow:inset 0 1px 3px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,90,90,.5)}
+.series .sr .ch{color:var(--green);font-size:17px}
+.series .va{border:1px solid rgba(61,220,132,.3);border-radius:11px}
+.buddies-sec{margin-top:18px}
+.sec+section.box{border-color:rgba(61,220,132,.38)}
+body.flagbg [data-tag="RB-BUD-MODULE"]{background:linear-gradient(180deg,rgba(11,17,13,.96) 0,rgba(7,11,9,.55) 46px,rgba(7,11,9,.82)),url() center 60%/cover}
+body:not(.flagbg) [data-tag="RB-BUD-MODULE"]{background:linear-gradient(160deg,rgba(40,90,62,.55),rgba(14,22,18,.92) 55%,rgba(60,52,28,.40));border-color:rgba(120,200,140,.3)}
+.cmp{display:flex;flex-wrap:wrap;gap:6px 5px;align-items:center;margin:0 0 12px;padding:7px 8px;border:1px dashed rgba(255,255,255,.35);border-radius:10px;font-size:13px}
+.cmp b{font-weight:600;margin-right:2px}.cmp button{font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 8px;cursor:pointer}
+.cmp button.on{background:var(--green);color:#06210F;border-color:var(--green);font-weight:700}
+.bud{text-align:center;font-size:14px;color:var(--text)}
+.bud img,.bud .more{display:block;width:44px;height:44px;border-radius:50%;margin:0 auto 4px;object-fit:cover;border:1px solid rgba(255,255,255,.18)}
+
+.bud .more{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid var(--line-2);font-size:15px}
+.bud.all{color:var(--text-2)}
+.search{display:flex;align-items:center;gap:10px;margin:4px 12px 14px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--line-2);font-size:15px;color:var(--text-2);white-space:nowrap}
+.search svg{width:20px;height:20px;stroke:var(--text-2);fill:none;stroke-width:2}
+/* v8 */
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tile .bell .bdg{position:absolute;top:-6px;right:-8px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-style:normal;font-size:13px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 8px rgba(255,90,90,.6);z-index:1}
+.tile .bell::after{display:none}
+.tile.alerts .ts{color:var(--green);font-weight:700}
+.locker{padding:8px 0 8px 10px;background:linear-gradient(180deg,rgba(9,14,11,0) 0,rgba(9,14,11,.92) 46px),linear-gradient(90deg,rgba(61,220,132,.13),rgba(255,255,255,.02) 55%,rgba(217,180,91,.13))}
+.lrail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 10px 4px 0}
+.lrail::-webkit-scrollbar{display:none}
+.lk{flex:0 0 31%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:104px;padding:10px 6px;border-radius:12px;text-align:center;cursor:pointer;font-family:inherit;color:#fff;
+  border:1px solid rgba(120,200,140,.32);background:radial-gradient(90% 70% at 50% 0%,rgba(61,220,132,.22),transparent 70%),linear-gradient(160deg,rgba(30,44,36,.95),rgba(12,20,15,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.lk svg{width:28px;height:28px;stroke:var(--green);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(61,220,132,.5))}
+.lk b{font-size:14px;font-weight:700;line-height:1.15}
+.lk span{font-size:13px;line-height:1.15}
+.lk.yr,.lk.adm{border-color:rgba(217,180,91,.55);background:radial-gradient(90% 70% at 50% 0%,rgba(217,180,91,.28),transparent 70%),linear-gradient(160deg,rgba(44,38,22,.95),rgba(16,15,10,.95))}
+.lk.yr svg,.lk.adm svg{stroke:var(--gold);filter:drop-shadow(0 0 6px rgba(217,180,91,.55))}
+.lk.out{border-color:rgba(255,90,90,.4);background:radial-gradient(90% 70% at 50% 0%,rgba(255,90,90,.18),transparent 70%),linear-gradient(160deg,rgba(40,22,24,.95),rgba(16,10,11,.95))}
+.lk.out svg{stroke:#FF8A8A;filter:none}
+.lk.car{position:relative;overflow:hidden;border-color:rgba(217,180,91,.85);background:radial-gradient(90% 70% at 50% 0%,rgba(255,215,120,.38),transparent 70%),linear-gradient(160deg,rgba(70,58,24,.95),rgba(20,17,8,.95));box-shadow:0 0 14px rgba(217,180,91,.35),inset 0 1px 0 rgba(255,240,200,.25)}
+.lk.car svg{stroke:#F2D27A;filter:drop-shadow(0 0 8px rgba(242,210,122,.8))}
+.lk.car::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.22),transparent);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:120%}}
+.lhint{text-align:right;padding:6px 12px 0 0;font-size:13px;color:var(--green)}
+.train{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:160px;padding:18px 12px;
+  background:linear-gradient(180deg,rgba(11,17,13,.96) 0,rgba(20,16,6,.45) 50px,rgba(10,9,5,.80)),url() 18% 62%/260% auto}
+.sec+section.train{border-color:rgba(217,180,91,.55)}
+.tplay{width:54px;height:54px;stroke:var(--gold);fill:rgba(217,180,91,.12);stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 0 12px rgba(217,180,91,.6))}
+.tw{font-size:16px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.sec{margin-top:16px}
+
+/* Dec 1 2026 full map additions */
+.intro{width:390px;max-width:100%;margin:0 auto;padding:16px 12px 4px;font-size:15px;line-height:1.45}
+.intro h1{font-size:20px;font-weight:700;margin-bottom:6px}
+.intro p{margin-bottom:8px}
+.key{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.st{display:inline-flex;align-items:center;font:500 13px var(--mono);letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);white-space:nowrap}
+.st.lock{border-color:rgba(61,220,132,.7);color:var(--green)}
+.st.new{border-color:rgba(217,180,91,.8);color:var(--gold)}
+.st.idea{border-color:rgba(255,255,255,.45);color:#fff;border-style:dashed}
+.st.open{border-color:rgba(255,90,90,.8);color:#FF8A8A;border-style:dashed}
+.pin{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 2px 0;font-size:13px;line-height:1.35}
+.wrap{display:flex;flex-direction:column;align-items:center;background:var(--bg);min-height:100vh}
+body{display:block}
+.hdrbar{position:relative;height:56px;margin:-18px -12px 10px;display:flex;align-items:center;justify-content:center;border-radius:0 0 16px 16px;border-bottom:1px solid rgba(217,180,91,.3);background:rgba(5,8,5,.95)}
+.hdrbar::after{content:"";position:absolute;inset:0;border-radius:inherit;border-bottom:2px solid var(--gold);background:linear-gradient(to top,rgba(217,180,91,.16),transparent 60%);opacity:.45;animation:edge 4s ease-in-out infinite;pointer-events:none}
+@keyframes edge{0%,100%{opacity:.12}50%{opacity:.7}}
+.hdrbar b{font-size:14px;font-weight:800;letter-spacing:.05em}
+.hdrbar img{position:absolute;top:6px;width:44px;height:44px}
+.hdrbar .l{left:6px}.hdrbar .r{right:6px}
+.srow{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.srow::-webkit-scrollbar{display:none}
+.srow .stat{flex:0 0 20%;scroll-snap-align:start}
+.stat b.gold{color:var(--gold)}
+.movie{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:9px;border-radius:12px;border:1px dashed rgba(255,255,255,.45);font-size:14px;font-weight:600}
+.lhub{position:relative;margin-top:14px;border-radius:16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;text-align:center;
+ border:1px solid rgba(255,255,255,.55);box-shadow:0 0 18px rgba(255,255,255,.14);
+ background:linear-gradient(180deg,rgba(5,8,5,.55),rgba(5,8,5,.35) 45%,rgba(5,8,5,.85)),url() 70% 55%/240% auto}
+.lhub .bd{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);font:700 13px var(--sans);letter-spacing:.16em}
+.lhub .bd i{width:8px;height:8px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 8px #ff6b6b;animation:dot 1.4s ease-in-out infinite}
+.lhub .tt{font:700 30px var(--sans);letter-spacing:.14em;text-shadow:0 2px 12px #000}
+.lhub .ln{font:600 15px var(--sans);text-shadow:0 1px 6px #000}
+.lhub .go{background:var(--gold);color:#120d02;border-radius:999px;padding:5px 12px;font:700 13px var(--sans);letter-spacing:.08em}
+.faces2{display:flex;gap:6px;position:relative;z-index:1}.faces2 img{width:34px;height:34px}
+.tile.nc .bell svg{stroke:var(--green)}
+.bookie{position:relative;overflow:hidden;margin-top:16px;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;
+ border:1px solid rgba(217,180,91,.75);box-shadow:0 0 18px rgba(217,180,91,.22);
+ background:linear-gradient(100deg,rgba(10,20,14,.92),rgba(20,40,26,.80) 55%,rgba(60,48,18,.75)),url() 30% 70%/220% auto}
+.bookie .dl{position:absolute;font:800 28px var(--sans);color:rgba(217,180,91,.22);pointer-events:none}
+.bookie .dl.g{color:rgba(61,220,132,.2)}
+.bookie img{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);flex:none;object-fit:cover;position:relative}
+.bookie .bt{position:relative;min-width:0}
+.bookie .bt b{display:block;font-size:20px;font-weight:800;font-style:italic;letter-spacing:.04em;text-transform:uppercase}
+.bookie .bt span{display:block;font-size:14px;margin-top:3px}
+.bookie .md{position:relative;margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;flex:none}
+.bookie .md img{width:34px;height:34px;border:0}
+.slot{margin-top:16px;border-radius:14px;border:2px dashed rgba(255,90,90,.7);padding:16px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.slot b{font-size:16px}.slot span{font-size:14px}
+.nobar{margin-top:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);font-size:14px;line-height:1.4}
+.lklist{font-size:13px;line-height:1.5;padding:6px 12px 2px}
+.lklist b{color:var(--gold)}
+</style>
+<body class="photo flagbg">
+<div class="wrap"><div class="intro">
+<h1>Your whole dashboard, Dec 1</h1>
+<p>One drawing with every piece you have approved or asked for, top to bottom. Under each box a tag says where it stands.</p>
+<div class="key"><span class="st lock">LOCKED</span><span class="st new">NEW, ON THE BOOKS</span><span class="st idea">IDEA</span><span class="st open">OPEN SPOT</span></div>
+<p>Sample numbers only. Nothing here is built or locked by this drawing.</p></div><main class="screen" data-tag="RB-DASH-CANVAS">
+  <div class="hdrbar" data-tag="RB-DASH-HEADER"><img class="l" src="" alt="Sal MD"><b>MASCONI GLOBAL GOLF CLUB</b><img class="r" src="" alt="Sal the Caddie"></div>
+
+  <section class="hero" data-tag="RB-PC-CARD">
+    <svg class="flag" viewBox="0 0 70 96"><path d="M20 90V6l30 9-30 10"/><ellipse cx="22" cy="90" rx="34" ry="5"/></svg>
+    <div class="who">
+      <div class="av" data-tag="RB-PC-PHOTO"><span class="ini" data-tag="RB-PC-NO-PHOTO">WM</span><img class="pic" src="" alt=""></div>
+      <div><div class="name" data-tag="RB-PC-NAME">Willie Masconi</div><div class="role"><data data-tag="RB-PC-ROLE">FOUNDER</data> · <data data-tag="RB-PC-YEAR">2026</data></div></div>
+    </div>
+    <div class="hcp" data-tag="RB-PC-BOX"><div class="l">HDCP</div><b data-tag="RB-PC-HDCP">9.3</b><div class="rds" data-tag="RB-PC-ROUNDS">67 rounds</div></div>
+    <div class="hr"></div>
+    <button class="solo" data-tag="RB-SOLO-BAND" aria-label="Open My Solo Season">
+      <div class="solo-head"><span class="caps" data-tag="RB-SOLO-TITLE">My Solo Season · 2026</span><span class="open" data-tag="RB-SOLO-OPEN">›</span></div>
+      <div class="stats srow"><div class="stat"><b>33</b><span>Rounds</span></div><div class="stat"><b>82.8</b><span>Average</span></div><div class="stat"><b>12.0</b><span>Plays to</span></div><div class="stat"><b>76</b><span>Best</span></div><div class="stat"><b>84</b><span>Last</span></div><div class="stat"><b>−1.2</b><span>Last 10</span></div><div class="stat"><b>+1.4</b><span>16-18</span></div><div class="stat"><b>312</b><span>Pars</span></div><div class="stat"><b>35</b><span>Birdies</span></div><div class="stat"><b class="gold">1</b><span>Eagles</span></div><div class="stat"><b>9</b><span>No 3-putt</span></div><div class="stat"><b>14</b><span>Clean</span></div><div class="stat"><b>31.8</b><span>Putts</span></div><svg class="spark" data-tag="RB-SOLO-SPARK" viewBox="0 0 120 48" preserveAspectRatio="none"><defs><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DDC84" stop-opacity=".35"/><stop offset="1" stop-color="#3DDC84" stop-opacity="0"/></linearGradient></defs>
+          <path d="M2 38 C12 30,18 26,26 32 S40 40,48 26 S62 20,68 30 S80 34,86 14 S98 34,104 24 S114 18,118 16 L118 48 L2 48Z" fill="url(#sf)"/>
+          <path d="M2 38 C12 30,18 26,26 32 S40 40,48 26 S62 20,68 30 S80 34,86 14 S98 34,104 24 S114 18,118 16" fill="none" stroke="#3DDC84" stroke-width="2.2"/></svg>
+      </div>
+      <div class="view" data-tag="RB-SOLO-VIEW">View Your 2026 Season <span>›</span></div>
+    </button>
+    <div class="movie">▶ Round Movie: your season, replayed</div>
+  </section><div class="pin"><span class="st lock">LOCKED</span>Header Nov 28 · player card Nov 26 · stat swipe row Nov 28 (swipe it)</div><div class="pin"><span class="st idea">IDEA</span>Round Movie play button, Nov 29, not drawn yet</div>
+  <section class="lhub"><span class="bd"><i></i>LIVE · 2 MATCHES</span><div class="tt">LIVE HUB</div><div class="ln">Battle of the Bros · Hole 10 · 2 UP</div><span class="go">WATCH ›</span></section><div class="pin"><span class="st lock">LOCKED</span>Live Hub, Nov 26. Only shows while a match is live</div>
+
+  <div class="sec t5" data-tag="RB-TOP-HEAD"><span class="caps">Your Top 10</span><span class="sp"></span><span class="faces2"><img src="" alt=""><img src="" alt=""></span><div class="t5sal">Sal: "Ten rounds worth talking about."</div></div>
+  <section data-tag="RB-TOP-MODULE">
+    <div class="rail" id="rail" data-tag="RB-TOP-RAIL"><div class="pc" data-tag="RB-TOP-CARD" data-slot="01"><span class="rk" data-tag="RB-TOP-CARD-RANK">#5</span><div class="pk" data-tag="RB-TOP-CARD-KICKER">THE GRIND</div><div class="pt" data-tag="RB-TOP-CARD-TITLE">6 pars in a row</div><div class="ps" data-tag="RB-TOP-CARD-LINE">Tuna · Highlands 4–9 · Sat</div><div class="pp" data-tag="RB-TOP-CARD-NOTE">Longest par run this year</div></div><div class="pc" data-tag="RB-TOP-CARD" data-slot="02"><span class="rk" data-tag="RB-TOP-CARD-RANK">#4</span><div class="pk" data-tag="RB-TOP-CARD-KICKER">THE BLOWOUT</div><div class="pt" data-tag="RB-TOP-CARD-TITLE">Rocket 5 &amp; 4</div><div class="ps" data-tag="RB-TOP-CARD-LINE">1v1 Match Play over Sticks · Lowlands · Fri</div><div class="pp" data-tag="RB-TOP-CARD-NOTE">Won 6 of the first 10 holes</div></div><div class="pc" data-tag="RB-TOP-CARD" data-slot="03"><span class="rk" data-tag="RB-TOP-CARD-RANK">#3</span><div class="pk" data-tag="RB-TOP-CARD-KICKER">RECORD BROKEN</div><div class="pt" data-tag="RB-TOP-CARD-TITLE">Scramble 64</div><div class="ps" data-tag="RB-TOP-CARD-LINE">Sunday Scramble · Willie, Tuna, Cameron · Sun</div><div class="pp" data-tag="RB-TOP-CARD-NOTE">3-Man Scramble record, by 2</div></div><div class="pc" data-tag="RB-TOP-CARD" data-slot="04"><span class="rk" data-tag="RB-TOP-CARD-RANK">#2</span><div class="pk" data-tag="RB-TOP-CARD-KICKER">SUDDEN DEATH</div><div class="pt" data-tag="RB-TOP-CARD-TITLE">Tuna in a playoff</div><div class="ps" data-tag="RB-TOP-CARD-LINE">1v1 Major · Lowlands · Nov 1 · tied 86 to 86</div><div class="pp" data-tag="RB-TOP-CARD-NOTE">Tuna 4, Willie 6 on the playoff hole</div></div><div class="pc" data-tag="RB-TOP-CARD" data-slot="05"><span class="rk" data-tag="RB-TOP-CARD-RANK">#1</span><div class="pk" data-tag="RB-TOP-CARD-KICKER">ROUND OF THE WEEK</div><div class="pt" data-tag="RB-TOP-CARD-TITLE">Willie 74</div><div class="ps" data-tag="RB-TOP-CARD-LINE">Mississippi National · net 66 · best round of his year</div><div class="pp" data-tag="RB-TOP-CARD-NOTE">3 birdies · 12 greens</div></div><div class="pc v" data-tag="RB-TOP-CARD" data-slot="06"><span class="rk" data-tag="RB-TOP-CARD-RANK">!</span><div class="pk" data-tag="RB-TOP-CARD-KICKER">CLOBBERED</div><div class="pt" data-tag="RB-TOP-CARD-TITLE">Cameron 98</div><div class="ps" data-tag="RB-TOP-CARD-LINE">Highlands · Thu · 4 doubles on the back 9</div><div class="pp" data-tag="RB-TOP-CARD-NOTE">+14 over his average</div></div><div class="pc v" data-tag="RB-TOP-CARD" data-slot="07"><span class="rk" data-tag="RB-TOP-CARD-RANK">!</span><div class="pk" data-tag="RB-TOP-CARD-KICKER">THE WHEELS FELL OFF</div><div class="pt" data-tag="RB-TOP-CARD-TITLE">Tuna 100</div><div class="ps" data-tag="RB-TOP-CARD-LINE">1v1 vs Willie · Lowlands · Jul 25 · back 9: 51</div><div class="pp" data-tag="RB-TOP-CARD-NOTE">+15 over his average · 6 three-putts</div></div><div class="pc v" data-tag="RB-TOP-CARD" data-slot="08"><span class="rk" data-tag="RB-TOP-CARD-RANK">!</span><div class="pk" data-tag="RB-TOP-CARD-KICKER">THREE-PUTT CITY</div><div class="pt" data-tag="RB-TOP-CARD-TITLE">Tuna 100</div><div class="ps" data-tag="RB-TOP-CARD-LINE">1v1 vs Willie · Highlands · May 15 · back 9: 55</div><div class="pp" data-tag="RB-TOP-CARD-NOTE">8 three-putts in one round</div></div><div class="pc v" data-tag="RB-TOP-CARD" data-slot="09"><span class="rk" data-tag="RB-TOP-CARD-RANK">!</span><div class="pk" data-tag="RB-TOP-CARD-KICKER">THE MELTDOWN</div><div class="pt" data-tag="RB-TOP-CARD-TITLE">Willie 97</div><div class="ps" data-tag="RB-TOP-CARD-LINE">1v1 vs Sticks · Cannon GC · Jul 9 · 48 out, 49 in</div><div class="pp" data-tag="RB-TOP-CARD-NOTE">His worst round of 2026 · lost to Sticks</div></div><div class="pc v" data-tag="RB-TOP-CARD" data-slot="10"><span class="rk" data-tag="RB-TOP-CARD-RANK">!</span><div class="pk" data-tag="RB-TOP-CARD-KICKER">HALLOWEEN HORROR</div><div class="pt" data-tag="RB-TOP-CARD-TITLE">Willie 94</div><div class="ps" data-tag="RB-TOP-CARD-LINE">Solo · Lowlands · Oct 31 · 49 on the back</div><div class="pp" data-tag="RB-TOP-CARD-NOTE">+11 over his average · 4 three-putts 🎃</div></div></div>
+        <div class="rdots" id="rdots" data-tag="RB-TOP-DOTS"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+<div class="pin"><span class="st lock">LOCKED</span>Your Top 10, Nov 27 and 28 (was Top 5)</div><script>(function(){var r=document.getElementById('rail'),d=document.getElementById('rdots').children;r.addEventListener('scroll',function(){var w=r.children[0].offsetWidth+10,i=Math.round(r.scrollLeft/w);for(var j=0;j<d.length;j++)d[j].className=j===i?'on':'';},{passive:true});})();</script>
+
+  <div class="sec" data-tag="RB-SHOP-HEAD"><span class="caps">The Pro Shop</span><span class="sp"></span><span class="sbadge" data-tag="RB-SHOP-SAL">S</span></div>
+  <section class="grid" data-tag="RB-SHOP-MODULE">
+    <button class="tile tee" data-tag="RB-SHOP-TEE"><svg viewBox="0 0 32 32"><path d="M12 26V5l11 4-11 4"/><ellipse cx="13" cy="26" rx="9" ry="3"/></svg><div><div class="tt">Tee It Up</div><div class="ts">Start a new round</div></div></button>
+    <button class="tile" data-tag="RB-SHOP-INVITE"><svg viewBox="0 0 32 32"><circle cx="17" cy="11" r="5"/><path d="M8 27c0-5 4-8 9-8s9 3 9 8M3 13h7M6.5 9.5v7"/></svg><div><div class="tt">Invite</div><div class="ts">Add a buddy</div></div></button>
+    <button class="tile" data-tag="RB-SHOP-WEATHER"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="4"/><path d="M11 3v2M3 12h2M5 6l1.5 1.5M17 6l-1.5 1.5M12 26h12a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0 1 8z"/></svg><div><div class="tt">Weather</div><div class="ts" data-tag="RB-SHOP-WEATHER-NOW">54° · Wind 8 mph</div></div></button>
+    <button class="tile" data-tag="RB-SHOP-STATS"><svg viewBox="0 0 32 32"><rect x="5" y="18" width="5" height="9" rx="1"/><rect x="13.5" y="12" width="5" height="15" rx="1"/><rect x="22" y="6" width="5" height="21" rx="1"/></svg><div><div class="tt">Stats Central</div><div class="ts">Deep analytics</div></div></button>
+    <button class="tile" data-tag="RB-SHOP-PAST"><svg viewBox="0 0 32 32"><path d="M15 6H7a2 2 0 0 0-2 2v17a2 2 0 0 0 2 2h17a2 2 0 0 0 2-2v-8"/><path d="M23 4l5 5-11 11h-5v-5z"/></svg><div><div class="tt">Add Past Round</div></div></button>
+    <button class="tile alerts nc"><span class="bell"><i class="bdg">9</i><svg viewBox="0 0 32 32"><path d="M5 7h22v14H13l-6 5v-5H5z"/><path d="M10 12h12M10 16h8"/></svg></span><div><div class="tt">Noti&#8217;s &amp; Chat</div><div class="ts">9 new</div></div></button>
+
+  </section><div class="pin"><span class="st lock">LOCKED</span>Pro Shop Nov 26. Alerts became Noti&#8217;s &amp; Chat (leaning, Nov 29)</div>
+  <section class="bookie"><span class="dl" style="left:4%;top:-8%">$</span><span class="dl g" style="left:22%;top:55%">$</span><span class="dl" style="left:40%;top:-10%">$</span><span class="dl g" style="left:55%;top:50%">$</span><span class="dl" style="left:70%;top:-6%">$</span><span class="dl g" style="left:86%;top:48%">$</span><span class="dl" style="left:93%;top:5%">$</span><img src="" alt="Sal the Bookie"><div class="bt"><b>Sal the Bookie</b><span>The board is open. Step right up.</span></div><div class="md"><img src="" alt="Sal the Medic">Medic</div></section><div class="pin"><span class="st new">NEW</span>Sal the Bookie, Dec 1: on the books, not designed. Tap opens his own page</div>
+
+  <div class="sec" data-tag="RB-LOCK-HEAD"><span class="caps">My Locker</span><span class="sp"></span><span class="sbadge" data-tag="RB-LOCK-SAL">S</span></div>
+  <section class="locker" data-tag="RB-LOCK-MODULE">
+    <div class="lrail" data-tag="RB-LOCK-RAIL"><button class="lk car" data-tag="RB-LOCK-CAREER"><svg viewBox="0 0 32 32"><path d="M10 5h12v7a6 6 0 0 1-12 0z"/><path d="M10 7H5c0 4 2 6 5 6M22 7h5c0 4-2 6-5 6M16 18v4M11 27h10M12 27c0-3 1.5-5 4-5s4 2 4 5"/></svg><b>My Career</b><span>Hall of Fame</span></button><button class="lk" data-tag="RB-LOCK-PROFILE"><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-6 4.5-9 10-9s10 3 10 9"/></svg><b>Profile</b><span>Your details</span></button><button class="lk" data-tag="RB-LOCK-PHOTO"><svg viewBox="0 0 32 32"><rect x="4" y="9" width="24" height="17" rx="3"/><circle cx="16" cy="17.5" r="5"/><path d="M11 9l2-3h6l2 3"/></svg><b>Photo</b><span>Frame it</span></button><button class="lk" data-tag="RB-LOCK-PREFS"><svg viewBox="0 0 32 32"><path d="M6 9h20M6 16h20M6 23h20"/><circle cx="12" cy="9" r="2.5"/><circle cx="21" cy="16" r="2.5"/><circle cx="10" cy="23" r="2.5"/></svg><b>Preferences</b><span>Looks · Alerts</span></button><button class="lk yr" data-tag="RB-LOCK-YEAR"><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 13h22M11 4v6M21 4v6M10 18h4M18 18h4M10 22h4"/></svg><b>2026 Year in Review</b><span>Your story</span></button><button class="lk adm" data-tag="RB-LOCK-SUPER"><svg viewBox="0 0 32 32"><path d="M16 4l10 4v7c0 6-4.5 10.5-10 13-5.5-2.5-10-7-10-13V8z"/><path d="M11.5 16l3 3 6-6"/></svg><b>Super Admin</b><span>Founder only</span></button><button class="lk out" data-tag="RB-LOCK-LOGOUT"><svg viewBox="0 0 32 32"><path d="M13 5H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h6M20 10l6 6-6 6M26 16H12"/></svg><b>Log Out</b><span>See you soon</span></button></div>
+    <div class="lhint" data-tag="RB-LOCK-HINT">Swipe for more ›</div><div class="lklist"><b>7 tiles in here:</b> My Career (Hall of Fame) · Profile · Photo · Preferences (Looks, Alerts) · 2026 Year in Review · Super Admin (founder only) · Log Out</div>
+  </section><div class="pin"><span class="st lock">LOCKED</span>My Locker, Nov 26. Profile, photo, preferences, looks, alerts and super admin are all in here</div>
+
+  <div class="sec" data-tag="RB-SER-HEAD"><span class="caps">Your Series</span><span class="sp"></span><span class="sbadge" data-tag="RB-SER-SAL">S</span></div>
+  <section class="series" data-tag="RB-SER-MODULE">
+    <div class="sr" data-tag="RB-SER-ROW" data-slot="01"><span class="nm"><data data-tag="RB-SER-ROW-GAME">2-Man Scramble</data> <em data-tag="RB-SER-ROW-NAME">(Masconi Cup)</em></span><span class="sc lead" data-tag="RB-SER-ROW-SCORE">4–2</span><span class="ch">›</span></div>
+    <div class="sr" data-tag="RB-SER-ROW" data-slot="02"><span class="nm"><data data-tag="RB-SER-ROW-GAME">1v1 Stroke Play</data> <em data-tag="RB-SER-ROW-NAME">(vs Tuna)</em></span><span class="sc lead" data-tag="RB-SER-ROW-SCORE">5–4</span><span class="ch">›</span></div>
+    <div class="sr" data-tag="RB-SER-ROW" data-slot="03"><span class="nm"><data data-tag="RB-SER-ROW-GAME">3-Man Scramble</data> <em data-tag="RB-SER-ROW-NAME">(Sunday Scramble)</em></span><span class="sc lead" data-tag="RB-SER-ROW-SCORE">2–1</span><span class="ch">›</span></div>
+    <div class="va" data-tag="RB-SER-ALL"><span class="caps">View All 8 Series</span><span>+5 more ›</span></div>
+  </section><div class="pin"><span class="st lock">LOCKED</span>Your Series, Nov 26</div>
+
+  <div class="sec buddies-sec" data-tag="RB-BUD-HEAD"><span class="caps">Golf Buddies</span><span class="sp"></span><span class="sbadge" data-tag="RB-BUD-SAL">S</span></div>
+  <section class="box" data-tag="RB-BUD-MODULE">
+    <div class="buds">
+      <div class="bud" data-tag="RB-BUD-FACE" data-slot="01"><img src="" alt="" data-tag="RB-BUD-FACE-PHOTO"><data data-tag="RB-BUD-FACE-NAME">Tuna</data></div>
+      <div class="bud" data-tag="RB-BUD-FACE" data-slot="02"><img src="" alt="" data-tag="RB-BUD-FACE-PHOTO"><data data-tag="RB-BUD-FACE-NAME">Rocket</data></div>
+      <div class="bud" data-tag="RB-BUD-FACE" data-slot="03"><img src="" alt="" data-tag="RB-BUD-FACE-PHOTO"><data data-tag="RB-BUD-FACE-NAME">Sticks</data></div>
+      <div class="bud" data-tag="RB-BUD-FACE" data-slot="04"><img src="" alt="" data-tag="RB-BUD-FACE-PHOTO"><data data-tag="RB-BUD-FACE-NAME">Cameron</data></div>
+      <div class="bud all" data-tag="RB-BUD-MORE"><span class="more" data-tag="RB-BUD-MORE-COUNT">+10</span>All</div>
+    </div>
+    <div class="search" data-tag="RB-BUD-FIND"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg>Find friends or search club members...</div>
+  </section><div class="pin"><span class="st lock">LOCKED</span>Golf Buddies, Nov 26</div>
+
+  <div class="sec" data-tag="RB-TRAIN-HEAD"><span class="caps">Masconi Training Center</span><span class="sp"></span><span class="sbadge" data-tag="RB-TRAIN-SAL">S</span></div>
+  <section class="train" data-tag="RB-TRAIN-MODULE">
+    <svg class="tplay" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M13 10.5l8.5 5.5-8.5 5.5z"/></svg>
+    <div class="tw" data-tag="RB-TRAIN-LINE">Your YouTube golf library</div>
+    <span class="pill gold" data-tag="RB-TRAIN-SOON">COMING SOON</span>
+  </section><div class="pin"><span class="st lock">LOCKED</span>Training Center, Nov 26. Dec 1: it is the YouTube video library only</div>
+  <section class="slot"><b>OPEN SPOT: app training</b><span>Sal the Caddie's lessons book (layout A, Dec 1) and the Masconi Playbook (A and C, Nov 29). Where it sits is not decided.</span></section><div class="pin"><span class="st open">OPEN</span>Your call: where app training goes, and whether the Playbook and Sal&#8217;s lessons are one book</div>
+  <div class="nobar">No bar at the bottom of the screen: you said no on Nov 26 ("that ain't gonna work"). Chat and alerts live in the Noti&#8217;s &amp; Chat tile, and live matches in the Live Hub box.</div>
+</main></div>
+
